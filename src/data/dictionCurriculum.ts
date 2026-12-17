@@ -243,21 +243,25 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     quiz: [
       {
         id: 'q-a-1',
-        question: 'Standart Türkçede "A" ünlüsünü doğru boğumlamak için ağız ve dil konumu nasıl olmalıdır?',
+        question: 'Aşağıdaki sözcüklerden hangisinin okunuşu yanlış verilmiştir?',
         options: [
-          'Dudaklar öne büzülmeli, çene kapalı tutulmalıdır.',
-          'Alt çene rahatça açılmalı, dil tabanda düz ve gevşek durmalıdır.',
-          'Dil ucu üst dişlere bastırılmalı, dudaklar yanlara gerilmelidir.',
+          'bakmayacağım: bakmıyca:m',
+          'durucağız: duruca:z',
+          'dağınık: da:nık',
+          'buzağı: bu:za',
         ],
-        correctIndex: 1,
-        explanation: 'A düz ve geniş bir ünlüdür; alt çenenin rahat açılması ve dilin gevşek durması sesin berrak çıkmasını sağlar.',
+        correctIndex: 3,
+        explanation:
+          '"Buzağı" sözcüğünde A + Ğ + I dizimi gereği I düşer ve A sesi uzar; doğru okunuşu "buza:" şeklindedir, "bu:za" yanlıştır.',
       },
       {
         id: 'q-a-2',
-        question: 'Aşağıdaki kelime çiftlerinden hangisinde ince A ve kalın A telaffuz farkı anlamı değiştirir?',
-        options: ['Masa – Kasa', 'Kar – Kâr', 'Cam – Çam'],
-        correctIndex: 1,
-        explanation: '"Kar" kalın A ile yağışı, "kâr" ise ince A ile kazancı ifade eder.',
+        question:
+          'Aşağıdaki kelime çiftlerinden hangisinde ince A ve kalın A telaffuz farkı anlamı değiştirmez?',
+        options: ['Hala', 'Kar', 'Kemal'],
+        correctIndex: 2,
+        explanation:
+          '"Hala / Hâlâ" ve "Kar / Kâr" sözcüklerinde A telaffuzu anlamı değiştirir; "Kemal" sözcüğünde ise böyle bir anlam farkı oluşmaz.',
       },
     ],
     voiceEvaluation: {

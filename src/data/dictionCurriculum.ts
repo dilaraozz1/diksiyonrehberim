@@ -12,6 +12,35 @@ export interface DictionExampleWord {
   note: string;
 }
 
+export interface DictionLessonWordItem {
+  label: string;
+  spokenText: string;
+}
+
+export interface DictionLessonRuleBullet {
+  label: string;
+  description: string;
+}
+
+export interface DictionLessonSection {
+  id: string;
+  title?: string;
+  description?: string;
+  rules?: DictionLessonRuleBullet[];
+  words?: DictionLessonWordItem[];
+  subgroups?: {
+    id: string;
+    description: string;
+    words: DictionLessonWordItem[];
+  }[];
+}
+
+export interface DictionDetailedLesson {
+  heading: string;
+  intro: string;
+  sections: DictionLessonSection[];
+}
+
 export interface DictionLevelModule {
   id: string;
   order: number;
@@ -25,6 +54,7 @@ export interface DictionLevelModule {
   keyRule: string;
   commonMistakes: string[];
   examples: DictionExampleWord[];
+  detailedLesson?: DictionDetailedLesson;
   quiz: DictionQuizQuestion[];
   voiceEvaluation: {
     instruction: string;
@@ -42,23 +72,174 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     unitTitle: 'Ünite 1 · Ünlü Harfler (Sesliler)',
     symbol: 'A',
     title: 'Seviye 1: A Ünlüsü',
-    subtitle: 'Kalın A, İnce A ve Çene Açıklığı',
-    phoneticClassification: 'Kalın · Düz · Geniş Ünlü',
+    subtitle: 'A: Düz, geniş, arka dil ünlüsüdür',
+    phoneticClassification: 'Düz · Geniş · Arka Dil Ünlüsü',
     mouthPosture:
       'Alt çene rahatça aşağı iner, dil tabanda ve hafif geride düz durur, dudaklar gerginleşmeden doğal biçimde açılır. Ses boğazda sıkışmadan doğrudan ağız boşluğundan çıkmalıdır.',
     keyRule:
-      'Türkçede A ünlüsü çoğunlukla kalın ve kısa söylenir; ancak dilimize yerleşmiş bazı sözcüklerde ince ve/veya uzun A (örn. kâr, hâlâ, lâle, hayâl) bulunur. Kalın ve ince A ayrımı anlamı doğrudan değiştirir.',
+      'Konuşma dilimizde birbirinden ayrı söylenen iki A vardır. Bunlardan biri kalın A, diğeri de ince A’dır. Her iki A bazen uzun, bazen kısa okunabilir.',
     commonMistakes: [
-      'A sesini çeneyi yeterince açmadan "ı" veya "o" sesine kaydırarak boğuk çıkarmak.',
+      'Kısa söylenmesi gerekirken "Yarın, Zarif, Laik, Sait, Yararı, Zararı, Tarikat" gibi kelimelerde A ünlüsünü yanlış olarak uzun telaffuz etmek.',
       'İnce A gerektiren "kâr" (kazanç) ile kalın A içeren "kar" (yağış) kelimelerini aynı okumak.',
-      'Kısa okunması gereken Türkçe köklerde A sesini gereksiz yere uzatmak.',
     ],
     examples: [
       { written: 'Kar / Kâr', pronounced: 'Kar (kalın) / Kyar (ince A)', note: 'Anlam farkı yaratan kalın-ince A çifti' },
-      { written: 'Hala / Hâlâ', pronounced: 'Hala (kısa) / Hâlâ (uzun-ince)', note: 'Babanın kız kardeşi vs. henüz' },
-      { written: 'Ankara', pronounced: 'An-ka-ra', note: 'Üç A sesi de dengeli ve net çıkarılır' },
-      { written: 'Sabah', pronounced: 'Sa-bah', note: 'İki hecede de çene açıklığı korunur' },
+      { written: 'Kağan', pronounced: 'Ka:n', note: 'A + Ğ + A birleşimiyle iki ses birim A' },
     ],
+    detailedLesson: {
+      heading: 'A: Düz, geniş, arka dil ünlüsüdür',
+      intro:
+        "Konuşma dilimizde birbirinden ayrı söylenen iki A vardır. Bunlardan biri kalın A, diğeri de ince A'dır. Her iki A bazen uzun, bazen kısa okunabilir.",
+      sections: [
+        {
+          id: 'kalin-a',
+          title: 'Kalın A',
+          description:
+            'Dilin ön kısmı alt sıra dişlerin ardına dokunur, arka kısmı ağız boşluğunda kaşıksı bir biçim alır.',
+          words: [
+            { label: 'Can', spokenText: 'Can' },
+            { label: 'Cam', spokenText: 'Cam' },
+            { label: 'Kaya', spokenText: 'Kaya' },
+            { label: 'Ada', spokenText: 'Ada' },
+            { label: 'Ata', spokenText: 'Ata' },
+            { label: 'Aday', spokenText: 'Aday' },
+            { label: 'Damak', spokenText: 'Damak' },
+            { label: 'Amaç', spokenText: 'Amaç' },
+            { label: 'Atlas', spokenText: 'Atlas' },
+          ],
+        },
+        {
+          id: 'ince-a',
+          title: 'İnce A',
+          description:
+            'Dilin ön kısmı alt dişlerin ardına dokunur, sırtı ağız boşluğunda yaygın biçim alır, ağız açıktır.',
+          words: [
+            { label: 'Laf', spokenText: 'Laf' },
+            { label: 'La:civert', spokenText: 'Lacivert' },
+            { label: 'Lastik', spokenText: 'Lastik' },
+            { label: 'Lâ:zım', spokenText: 'Lâzım' },
+            { label: 'Lavanta', spokenText: 'Lavanta' },
+            { label: 'Kemal', spokenText: 'Kemal' },
+            { label: 'Alkol', spokenText: 'Alkol' },
+            { label: 'İskan', spokenText: 'İskan' },
+            { label: 'Kâr', spokenText: 'Kâr' },
+          ],
+        },
+        {
+          id: 'uzun-soylem',
+          title: 'A ünlüsünün uzun söylemi',
+          description: 'A ünlüsünün uzun söylemi yabancı sözcüklerde bulunur.',
+          words: [
+            { label: 'Ca:hil', spokenText: 'Cahil' },
+            { label: 'Lâ:zım', spokenText: 'Lâzım' },
+            { label: 'Hâ:kim', spokenText: 'Hâkim' },
+            { label: 'Ka:nun', spokenText: 'Kanun' },
+            { label: 'Siya:set', spokenText: 'Siyaset' },
+            { label: 'Nâ:me', spokenText: 'Nâme' },
+            { label: 'A:zerbaycan', spokenText: 'Azerbaycan' },
+            { label: 'Ha:cettepe', spokenText: 'Hacettepe' },
+            { label: 'İka:metgâh', spokenText: 'İkametgâh' },
+          ],
+        },
+        {
+          id: 'ek-veya-ulama-uzun',
+          description:
+            'Bazı sözcükler kendi dillerinde uzun ünlü içermelerine rağmen dilimize geçişleri kısa olmuştur. Ancak ünlüyle başlayan ek almaları ya da ulama yapılması durumunda kendi dillerindeki uzun ünlü özelliği dilimizde de görülür.',
+          words: [
+            { label: 'Deva:m Etmek', spokenText: 'Devam etmek' },
+            { label: 'Sela:mı', spokenText: 'Selamı' },
+            { label: 'Hesa:bı', spokenText: 'Hesabı' },
+            { label: 'Ceva:bı', spokenText: 'Cevabı' },
+            { label: 'Va:r Olmak', spokenText: 'Var olmak' },
+            { label: 'Tama:mı', spokenText: 'Tamamı' },
+            { label: 'Edebiya:tı', spokenText: 'Edebiyatı' },
+            { label: 'Ahla:kı', spokenText: 'Ahlakı' },
+            { label: 'Ta:cı', spokenText: 'Tacı' },
+          ],
+        },
+        {
+          id: 'yanlis-uzun-telaffuz',
+          description:
+            'Kısa söylenmesi gerekirken toplumumuzun bazı kesiminde yanlış uzun telaffuz edilir:',
+          words: [
+            { label: 'Yarın', spokenText: 'Yarın' },
+            { label: 'Zarif', spokenText: 'Zarif' },
+            { label: 'Laik', spokenText: 'Laik' },
+            { label: 'Sait', spokenText: 'Sait' },
+            { label: 'Yararı', spokenText: 'Yararı' },
+            { label: 'Zararı', spokenText: 'Zararı' },
+            { label: 'Tari:kat', spokenText: 'Tarikat' },
+          ],
+        },
+        {
+          id: 'a-yumusak-g',
+          title: 'A ünlüsünün yumuşak G ile birlikte kullanımı',
+          description: 'A + Ğ + ünlü sadece A, I, U ünlüleri gelir.',
+          rules: [
+            {
+              label: 'A + Ğ + A',
+              description:
+                'Söyleyişte iki A ünlüsü birbirine ulanır, yani tek A sesi iki ses birim şeklinde okunur.',
+            },
+            {
+              label: 'A + Ğ + I',
+              description: 'Söyleyişte I sesi düşer, A sesi iki ses birim uzunluğunda okunur.',
+            },
+            {
+              label: 'A + Ğ + U',
+              description:
+                'Bu dizide Türkçede tek sözcük vardır: Ağustos. Latinceden dilimize geçmiştir. A sesinden U sesine ulama yapılarak okunur.',
+            },
+            {
+              label: 'A + Ğ + Ünsüz',
+              description: 'Bu dizimde yumuşak G düşer, A ünlüsü iki ses birim uzunluğunda uzar.',
+            },
+          ],
+          words: [
+            { label: 'Kağan (Ka:n)', spokenText: 'Kağan' },
+            { label: 'Kağıt (Ka:t)', spokenText: 'Kağıt' },
+            { label: 'Ağaç (A:ç)', spokenText: 'Ağaç' },
+            { label: 'Dağınık (Da:nık)', spokenText: 'Dağınık' },
+            { label: 'Buzağı (Buza:)', spokenText: 'Buzağı' },
+          ],
+        },
+        {
+          id: 'gelecek-zaman-acak',
+          subgroups: [
+            {
+              id: 'acak-tekil-1',
+              description:
+                'Gelecek zaman eki -acak birinci tekil kişi kullanılırsa I düşer, A uzar.',
+              words: [
+                { label: 'Yapacağım (yapıca:m)', spokenText: 'Yapacağım' },
+                { label: 'Bakmayacağım (bakmıyca:m)', spokenText: 'Bakmayacağım' },
+                { label: 'Duracağım (duruca:m)', spokenText: 'Duracağım' },
+              ],
+            },
+            {
+              id: 'acak-cogul-1',
+              description:
+                'Gelecek zaman eki -acak birinci çoğul kişi ile kullanılırsa I düşer, A uzar.',
+              words: [
+                { label: 'Yapacağız (yapıca:z)', spokenText: 'Yapacağız' },
+                { label: 'Bakmayacağız (bakmıyca:z)', spokenText: 'Bakmayacağız' },
+                { label: 'Duracağız (duruca:z)', spokenText: 'Duracağız' },
+              ],
+            },
+            {
+              id: 'acak-belirtme',
+              description:
+                'Gelecek zaman eki -acak, ad belirtme durum eki ile kullanılırsa I düşer, A uzar.',
+              words: [
+                { label: 'Yapacağını (yapıca:nı)', spokenText: 'Yapacağını' },
+                { label: 'Bakmayacağını (bakmıyca:nı)', spokenText: 'Bakmayacağını' },
+                { label: 'Duracağını (duruca:nı)', spokenText: 'Duracağını' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
     quiz: [
       {
         id: 'q-a-1',

@@ -479,10 +479,10 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     unitTitle: 'Ünite 1 · Ünlü Harfler (Sesliler)',
     symbol: 'I',
     title: 'Seviye 3: I Ünlüsü (Noktasız I)',
-    subtitle: 'Art Damak Boğumlanması ve Düz Dudak Duruşu',
-    phoneticClassification: 'Kalın · Düz · Dar Ünlü',
+    subtitle: 'I: Düz, dar, orta dil ünlüsüdür',
+    phoneticClassification: 'Düz · Dar · Orta Dil Ünlüsü',
     mouthPosture:
-      'Dil arkaya doğru çekilir ve yumuşak damağa yaklaşır. Dudaklar kesinlikle öne büzülmez, düz ve aralık kalır; dişler birbirine yakındır.',
+      'Ağız dar, dudaklar yarı kapalıdır. Dil ucu geriye çekilir. Kenarları üst sıra dişlere değer. Dilin arka sırtı yumuşak damağa doğru kalkıktır.',
     keyRule:
       'Noktasız I Türkçeye özgü en karakteristik seslerden biridir. Dudaklar büzülürse "u"ya, dil öne kayarsa "i"ye dönüşür. Temiz bir "I" için dudaklar düz, dil geride olmalıdır.',
     commonMistakes: [
@@ -495,6 +495,54 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
       { written: 'Kış', pronounced: 'Kış', note: 'Dudaklar büzülmeden kısa ve net' },
       { written: 'Işık', pronounced: 'I-şık', note: 'Ş ünsüzü öncesi ve sonrası dengeli I' },
     ],
+    detailedLesson: {
+      heading: 'I: Düz, dar, orta dil ünlüsüdür',
+      intro:
+        'Ağız dar, dudaklar yarı kapalıdır. Dil ucu geriye çekilir. Kenarları üst sıra dişlere değer. Dilin arka sırtı yumuşak damağa doğru kalkıktır.',
+      sections: [
+        {
+          id: 'i-noktasiz-ornekler',
+          title: 'I Ünlüsü Örnekleri',
+          words: [
+            { label: 'Ilık', spokenText: 'Ilık' },
+            { label: 'Irak', spokenText: 'Irak' },
+            { label: 'Islak', spokenText: 'Islak' },
+            { label: 'Ilımlılık', spokenText: 'Ilımlılık' },
+            { label: 'Islık', spokenText: 'Islık' },
+            { label: 'Sır', spokenText: 'Sır' },
+            { label: 'Isıtıcı', spokenText: 'Isıtıcı' },
+          ],
+        },
+        {
+          id: 'i-noktasiz-yumusak-g',
+          title: 'I Ünlüsünün Ğ ile kullanımı',
+          rules: [
+            {
+              label: 'I + Ğ + I',
+              description: 'Söyleyişte 2 ünlü birbirine ulanır.',
+            },
+            {
+              label: 'I + Ğ + A',
+              description: 'Söyleyişte ğ düşer, iki ünlü birbirine ulanır.',
+            },
+            {
+              label: 'I + Ğ + Z',
+              description: "Söyleyişte ğ'den önceki ı ünlüsü 2 ses birim uzunluğunda okunur.",
+            },
+          ],
+          words: [
+            { label: 'Sığınak: Sı:nak', spokenText: 'Sığınak' },
+            { label: 'Sığırcık: Sı:rcık', spokenText: 'Sığırcık' },
+            { label: 'Yığınak: Yı:nak', spokenText: 'Yığınak' },
+            { label: 'Işığa: Işıa', spokenText: 'Işığa' },
+            { label: 'Ilığa: Ilıa', spokenText: 'Ilığa' },
+            { label: 'Yığmak: Yı:mak', spokenText: 'Yığmak' },
+            { label: 'Sığmak: Sı:mak', spokenText: 'Sığmak' },
+            { label: 'Çığlık: Çı:lık', spokenText: 'Çığlık' },
+          ],
+        },
+      ],
+    },
     quiz: [
       {
         id: 'q-i1-1',

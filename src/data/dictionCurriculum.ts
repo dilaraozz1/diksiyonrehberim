@@ -15,6 +15,7 @@ export interface DictionExampleWord {
 export interface DictionLessonWordItem {
   label: string;
   spokenText: string;
+  audioUrl?: string;
 }
 
 export interface DictionLessonRuleBullet {
@@ -37,7 +38,8 @@ export interface DictionLessonSection {
 
 export interface DictionDetailedLesson {
   heading: string;
-  intro: string;
+  intro?: string;
+  introBullets?: string[];
   sections: DictionLessonSection[];
 }
 
@@ -293,6 +295,161 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
       { written: 'Pencere', pronounced: 'Pêncere', note: 'İlk E kapalı, sonraki E’ler açık' },
       { written: 'Gece', pronounced: 'Gêce', note: 'Zarif İstanbul Türkçesi tonlaması' },
     ],
+    detailedLesson: {
+      heading: 'İki türlü E vardır:',
+      introBullets: ['Açık E', 'Kapalı E'],
+      sections: [
+        {
+          id: 'acik-e',
+          title: 'Açık E',
+          description:
+            'Çene açılır, dil ileri doğru uzanır, ucu alt dişlere dokunur, dil önü sert damağa yükselir, iki yanıyla üst sıra dişlerin kıyısına değecek kadar yaklaşır.',
+          words: [
+            { label: 'Her', spokenText: 'Her' },
+            {
+              label: 'Sen',
+              spokenText: 'Sen',
+              audioUrl: '/assets/aistudio/Sen.m4a_006adba8.mp4',
+            },
+            {
+              label: 'Ben',
+              spokenText: 'Ben',
+              audioUrl: '/assets/aistudio/Ben.m4a_efc19c80.mp4',
+            },
+            {
+              label: 'Yer',
+              spokenText: 'Yer',
+              audioUrl: '/assets/aistudio/Yer.m4a_99ea0b50.mp4',
+            },
+            {
+              label: 'Berber',
+              spokenText: 'Berber',
+              audioUrl: '/assets/aistudio/Berber.m4a_3ee47d94.mp4',
+            },
+            {
+              label: 'Sel',
+              spokenText: 'Sel',
+              audioUrl: '/assets/aistudio/Sel.m4a_fcb197b2.mp4',
+            },
+            {
+              label: 'Kel',
+              spokenText: 'Kel',
+              audioUrl: '/assets/aistudio/Kel.m4a_b732fd08.mp4',
+            },
+            {
+              label: 'Mermer',
+              spokenText: 'Mermer',
+              audioUrl: '/assets/aistudio/mermer_ab7bf54d.mp4',
+            },
+            {
+              label: 'Erken',
+              spokenText: 'Erken',
+              audioUrl: '/assets/aistudio/Erken.m4a_b5b17bed.mp4',
+            },
+            {
+              label: 'Terbiye',
+              spokenText: 'Terbiye',
+              audioUrl: '/assets/aistudio/Terbiye.m4a_589f2f3f.mp4',
+            },
+            {
+              label: 'Sersem',
+              spokenText: 'Sersem',
+              audioUrl: '/assets/aistudio/sersem_f3f4cb1c.mp4',
+            },
+          ],
+        },
+        {
+          id: 'kapali-e',
+          title: 'Kapalı E',
+          description:
+            "Açık E'ye oranla ağız daha kapalı, dudaklar daha gergin ve söyleyiş noktası daha ileridedir.",
+          words: [
+            { label: 'Kedi', spokenText: 'Kedi' },
+            { label: 'Kendi', spokenText: 'Kendi' },
+            { label: 'Kendi kendine', spokenText: 'Kendi kendine' },
+            { label: 'Mendil', spokenText: 'Mendil' },
+            { label: 'Temsil', spokenText: 'Temsil' },
+            { label: 'Belli', spokenText: 'Belli' },
+            { label: 'Belki', spokenText: 'Belki' },
+            { label: 'Cem', spokenText: 'Cem' },
+            { label: 'Benzer', spokenText: 'Benzer' },
+            { label: 'Benzin', spokenText: 'Benzin' },
+            { label: 'Elçilik', spokenText: 'Elçilik' },
+            { label: 'Büyükelçi', spokenText: 'Büyükelçi' },
+            { label: 'Mühendis', spokenText: 'Mühendis' },
+            { label: 'Pencere', spokenText: 'Pencere' },
+            { label: 'Tencere', spokenText: 'Tencere' },
+            { label: 'Önem', spokenText: 'Önem' },
+            { label: 'Önemli', spokenText: 'Önemli' },
+            { label: 'Şemsiye', spokenText: 'Şemsiye' },
+          ],
+        },
+        {
+          id: 'e-yumusak-g',
+          title: 'E ünlüsünün Ğ ile kullanımı',
+          description: 'E + Ğ + ünlü: Sadece e, i ünlüleri gelir.',
+          rules: [
+            {
+              label: 'E + Ğ + E ve E + Ğ + İ',
+              description: 'Söyleyişte ğ, y sesine dönüşür.',
+            },
+            {
+              label: 'E + Ğ + Ünsüz',
+              description: 'Söyleyişte ğ, y sesine dönüşür.',
+            },
+          ],
+          words: [
+            { label: 'Eğer = Eyer', spokenText: 'Eğer' },
+            { label: 'Meğer = Meyer', spokenText: 'Meğer' },
+            { label: 'Değer = Deyer', spokenText: 'Değer' },
+            { label: 'Örneğin = Örneyin', spokenText: 'Örneğin' },
+            { label: 'Eğitim = Eytim', spokenText: 'Eğitim' },
+          ],
+          subgroups: [
+            {
+              id: 'e-yumusak-g-istisna',
+              description: 'İstisna:',
+              words: [{ label: 'Değil = Di:l', spokenText: 'Değil' }],
+            },
+          ],
+        },
+        {
+          id: 'gelecek-zaman-ecek',
+          subgroups: [
+            {
+              id: 'ecek-tekil-1',
+              description:
+                'Gelecek zaman eki -ecek birinci tekil kişi kullanılırsa i düşer, e açık e olarak uzar.',
+              words: [
+                { label: 'Geleceğim = Gelece:m', spokenText: 'Geleceğim' },
+                { label: 'Üzmeyeceğim = Üzmiyce:m', spokenText: 'Üzmeyeceğim' },
+                { label: 'Bükeceğim = Bükece:m', spokenText: 'Bükeceğim' },
+              ],
+            },
+            {
+              id: 'ecek-cogul-1',
+              description:
+                'Gelecek zaman eki -ecek birinci çoğul kişi ile kullanılırsa i düşer, e kapalı e olarak uzar.',
+              words: [
+                { label: 'Geleceğiz = Gelicez', spokenText: 'Geleceğiz' },
+                { label: 'Seveceğiz = Sevicez', spokenText: 'Seveceğiz' },
+                { label: 'Göreceğiz = Görücez', spokenText: 'Göreceğiz' },
+              ],
+            },
+            {
+              id: 'ecek-belirtme',
+              description:
+                'Gelecek zaman eki -ecek ad belirtme durum eki ile kullanılırsa i düşer, e kapalı e olarak uzar.',
+              words: [
+                { label: 'Geleceğini = Gelice:ni', spokenText: 'Geleceğini' },
+                { label: 'İstemeyeceğini = İstemice:ni', spokenText: 'İstemeyeceğini' },
+                { label: 'Döneceğini = Dönüce:ni', spokenText: 'Döneceğini' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
     quiz: [
       {
         id: 'q-e-1',

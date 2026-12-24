@@ -47,7 +47,7 @@ interface ExpertWordListProps {
   sectionKey: string;
   words: DictionLessonWordItem[];
   playingKey: string | null;
-  onPlayWord: (key: string, spokenText: string) => void;
+  onPlayWord: (key: string, spokenText: string, audioUrl?: string) => void;
 }
 
 const ExpertWordList: React.FC<ExpertWordListProps> = ({
@@ -84,7 +84,7 @@ const ExpertWordList: React.FC<ExpertWordListProps> = ({
               <div className="flex justify-center min-w-[126px]">
                 <button
                   type="button"
-                  onClick={() => onPlayWord(itemKey, item.spokenText)}
+                  onClick={() => onPlayWord(itemKey, item.spokenText, item.audioUrl)}
                   aria-label={`${item.label} — Uzmanından dinle`}
                   title={isPlaying ? 'Durdur' : 'Uzmanından dinle'}
                   className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
@@ -142,26 +142,78 @@ export const DictionGuide: React.FC<DictionGuideProps> = ({
   const [justUnlockedOrder, setJustUnlockedOrder] = useState<number | null>(null);
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
 
-  // Active TTS word playback key for "Uzmanından Dinle" buttons
+  // Active word playback key & audio element ref for "Uzmanından Dinle" buttons
   const [playingWordKey, setPlayingWordKey] = useState<string | null>(null);
+  const expertAudioRef = useRef<HTMLAudioElement | null>(null);
 
   // Guard to avoid duplicate completeDictionLevel calls for the same level in a single pass
   const completedTriggerRef = useRef<string | null>(null);
 
+  const stopExpertPlayback = () => {
+    stopTurkishSpeech();
+    if (expertAudioRef.current) {
+      expertAudioRef.current.pause();
+      expertAudioRef.current.currentTime = 0;
+      expertAudioRef.current = null;
+    }
+    setPlayingWordKey(null);
+  };
+
   useEffect(() => {
     return () => {
       stopTurkishSpeech();
+      if (expertAudioRef.current) {
+        expertAudioRef.current.pause();
+        expertAudioRef.current = null;
+      }
     };
   }, []);
 
-  const handlePlayExpertWord = (key: string, spokenText: string) => {
+  const handlePlayExpertWord = (key: string, spokenText: string, audioUrl?: string) => {
     if (playingWordKey === key) {
-      stopTurkishSpeech();
-      setPlayingWordKey(null);
+      stopExpertPlayback();
       return;
     }
 
+    stopExpertPlayback();
     setPlayingWordKey(key);
+
+    if (audioUrl) {
+      const audio = new Audio(audioUrl);
+      expertAudioRef.current = audio;
+
+      audio.onended = () => {
+        if (expertAudioRef.current === audio) {
+          expertAudioRef.current = null;
+        }
+        setPlayingWordKey((prev) => (prev === key ? null : prev));
+      };
+
+      audio.onerror = () => {
+        if (expertAudioRef.current === audio) {
+          expertAudioRef.current = null;
+        }
+        // Fallback to Turkish TTS if file cannot be played
+        speakTurkishText(spokenText, {
+          rate: 0.85,
+          onEnd: () => setPlayingWordKey((prev) => (prev === key ? null : prev)),
+          onError: () => setPlayingWordKey((prev) => (prev === key ? null : prev)),
+        });
+      };
+
+      audio.play().catch(() => {
+        if (expertAudioRef.current === audio) {
+          expertAudioRef.current = null;
+        }
+        speakTurkishText(spokenText, {
+          rate: 0.85,
+          onEnd: () => setPlayingWordKey((prev) => (prev === key ? null : prev)),
+          onError: () => setPlayingWordKey((prev) => (prev === key ? null : prev)),
+        });
+      });
+      return;
+    }
+
     speakTurkishText(spokenText, {
       rate: 0.85,
       onEnd: () => {
@@ -195,8 +247,7 @@ export const DictionGuide: React.FC<DictionGuideProps> = ({
       return;
     }
 
-    stopTurkishSpeech();
-    setPlayingWordKey(null);
+    stopExpertPlayback();
     setLockedNotice(null);
     setSelectedLevelId(level.id);
     setActiveStep('info');
@@ -593,13 +644,32 @@ export const DictionGuide: React.FC<DictionGuideProps> = ({
               {currentLevel.detailedLesson ? (
                 <>
                   {/* Main Detailed Lesson Intro Card */}
-                  <div className="bg-white border border-[#E2DDD5] rounded-2xl p-6 shadow-2xs space-y-2.5">
+                  <div className="bg-white border border-[#E2DDD5] rounded-2xl p-6 shadow-2xs space-y-3">
                     <h3 className="text-lg sm:text-xl font-extrabold text-[#1E1B4B] tracking-tight">
                       {currentLevel.detailedLesson.heading}
                     </h3>
-                    <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-                      {currentLevel.detailedLesson.intro}
-                    </p>
+                    {currentLevel.detailedLesson.intro && (
+                      <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
+                        {currentLevel.detailedLesson.intro}
+                      </p>
+                    )}
+                    {currentLevel.detailedLesson.introBullets &&
+                      currentLevel.detailedLesson.introBullets.length > 0 && (
+                        <ul className="space-y-1.5 pt-1">
+                          {currentLevel.detailedLesson.introBullets.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-center gap-2 text-sm sm:text-base font-semibold text-[#1E1B4B]"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="w-1.5 h-1.5 rounded-full bg-[#059669] shrink-0"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                   </div>
 
                   {/* Structured Topic Sections with Vertical Examples & Uzmanından Dinle */}

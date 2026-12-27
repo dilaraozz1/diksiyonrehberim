@@ -1084,14 +1084,140 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     },
   },
 
+  {
+    id: 'unlu-daralmasi',
+    order: 9,
+    unitNumber: 1,
+    unitTitle: 'Ünite 1 · Ünlü Harfler ve Kuralları',
+    symbol: 'a→ı',
+    title: 'Seviye 9: Geniş Ünlülerin Daralması',
+    subtitle: '-ecek/-acak Ekleri ve y Kaynaştırma Sesi',
+    phoneticClassification: 'Konuşma Dili Ses Olayı · Ünlü Daralması',
+    mouthPosture:
+      'Konuşma akışında -ecek/-acak eklerinin başındaki geniş ünlüler ve y kaynaştırma sesinin yanındaki geniş ünlüler ağız açıklığı daralarak ı, i, u, ü seslerine dönüşür.',
+    keyRule:
+      'Düz ünlülü köklerden sonra a→ı, e→i; yuvarlak ünlülü köklerden sonra a→u, e→ü daralması olur. Ünlüyle biten köklerde araya giren y kaynaştırma sesi önceki geniş ünlüyü daraltır ve gelecek zamanda -acak/-ecek başındaki ünlüyü düşürür.',
+    commonMistakes: [
+      'Konuşma dilinde "gelecek, olacak, anlayacak" gibi sözcükleri yazıldığı gibi sert ve kesik okumak.',
+      'Yuvarlak ünlülü köklerde (görecek, duracak) daralmayı düz ünlüyle (göricek, durıcak) yapmak.',
+    ],
+    examples: [
+      { written: 'Gelecek', pronounced: 'Gelicek', note: 'Düz ünlü sonrası e→i daralması' },
+      { written: 'Görecek', pronounced: 'Görücek', note: 'Yuvarlak ünlü sonrası e→ü daralması' },
+      { written: 'Anlayacak', pronounced: 'Anlıycak', note: 'y kaynaştırma sesiyle daralma ve ünlü düşmesi' },
+    ],
+    detailedLesson: {
+      heading: 'Geniş Ünlülerin Daralması',
+      sections: [
+        {
+          id: 'ecek-acak-ekleri',
+          title: '-ecek/-acak Ekleri',
+          subgroups: [
+            {
+              id: 'daralma-duz-unluler',
+              description:
+                "1. Konuşmada -ecek/-acak ekleri sonu ünsüzle biten eylem köklerine bağlandığı durumlarda, bağlandıkları eylem köklerinin içinde a, e, ı, i gibi düz ünlüler varsa bu eklerin başındaki a'lar ı, e'ler i olarak darlaşır.",
+              words: [
+                { label: 'Kan+acak = Kanıcak', spokenText: 'Kanacak' },
+                { label: 'Kır+acak = Kırıcak', spokenText: 'Kıracak' },
+                { label: 'Sil+ecek = Silicek', spokenText: 'Silecek' },
+                { label: 'Getir+ecek = Getiricek', spokenText: 'Getirecek' },
+                { label: 'Gel+ecek = Gelicek', spokenText: 'Gelecek' },
+                { label: 'Yap+acak = Yapıcak', spokenText: 'Yapacak' },
+              ],
+            },
+            {
+              id: 'daralma-yuvarlak-unluler',
+              description:
+                "2. Konuşmada -ecek/-acak eklerinin bağlandıkları eylem köklerinin içinde o, ö, u, ü gibi yuvarlak ünlüler varsa bu eklerin başındaki a'lar u, e'ler ü olarak darlaşır.",
+              words: [
+                { label: 'Don+acak = Donucak', spokenText: 'Donacak' },
+                { label: 'Ol+acak = Olucak', spokenText: 'Olacak' },
+                { label: 'Gör+ecek = Görücek', spokenText: 'Görecek' },
+                { label: 'Dön+ecek = Dönücek', spokenText: 'Dönecek' },
+                { label: 'Dur+acak = Durucak', spokenText: 'Duracak' },
+                { label: 'Kur+acak = Kurucak', spokenText: 'Kuracak' },
+                { label: 'Gül+ecek = Gülücek', spokenText: 'Gülecek' },
+                { label: 'Sür+ecek = Sürücek', spokenText: 'Sürecek' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'y-kaynastirma-sesi',
+          title: '3. y Kaynaştırma Sesi',
+          subgroups: [
+            {
+              id: 'y-kaynastirma-a',
+              description:
+                "a) Eylem, eylemsi ekler olan -a, -e, -an, -en, -arak, -erek, -acak, -ecek ekleri sonu ünlüyle biten eylem köklerine bağlandıklarında Türkçe sözcüklerde iki ünlü yan yana gelemeyeceği için araya y kaynaştırma sesi girer. Konuşmada y kaynaştırma sesi kendinden önceki a'ları ı, e'leri i olarak darlaştırır.",
+              words: [
+                { label: 'Anlaya = Anlıya', spokenText: 'Anlaya' },
+                { label: 'Anlayan = Anlıyan', spokenText: 'Anlayan' },
+                { label: 'Anla+ya+rak = Anlıyarak', spokenText: 'Anlayarak' },
+                { label: 'Söyle+y+e = Sö:liye', spokenText: 'Söyleye' },
+                { label: 'Söyle+y+en = Sö:liyen', spokenText: 'Söyleyen' },
+                { label: 'Söyle+y+erek = Sö:liyerek', spokenText: 'Söyleyerek' },
+              ],
+            },
+            {
+              id: 'y-kaynastirma-b',
+              description:
+                "b) Konuşmada -acak/-ecek ekleri bağlandıkları eylem köklerini gelecek zaman kipine dönüştürdüğü durumlarda bu y kaynaştırma sesi gene sonuna bağlandığı eylem kökünün sonundaki ünlüyü darlaştırdığı gibi kendinden sonra gelen -acak ve -ecek başındaki ünlüler a ve e'yi düşürür.",
+              words: [
+                { label: 'Anla+y+acak = Anlıycak', spokenText: 'Anlayacak' },
+                { label: 'Söyle+y+ecek = Sö:ylicek', spokenText: 'Söyleyecek' },
+                { label: 'Oturma+y+acak = Oturmıycak', spokenText: 'Oturmayacak' },
+                { label: 'Gülme+y+ecek = Gülmiycek', spokenText: 'Gülmeyecek' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    quiz: [
+      {
+        id: 'q-dar-1',
+        question:
+          'Konuşmada -ecek/-acak ekleri içinde o, ö, u, ü gibi yuvarlak ünlü bulunan köklere bağlandığında ek başındaki a ve e sesleri nasıl darlaşır?',
+        options: [
+          "a'lar ı, e'ler i olarak darlaşır.",
+          "a'lar u, e'ler ü olarak darlaşır.",
+          'Herhangi bir daralma olmaz.',
+        ],
+        correctIndex: 1,
+        explanation:
+          "Yuvarlak ünlülü (o, ö, u, ü) köklerden sonra -acak/-ecek başındaki a'lar u (olucak, durucak), e'ler ü (görücek, gülücek) olarak darlaşır.",
+      },
+      {
+        id: 'q-dar-2',
+        question: 'Aşağıdaki sözcüklerden hangisinin konuşma dilindeki okunuşu doğru verilmiştir?',
+        options: [
+          'Oturmayacak = Oturmıycak',
+          'Görecek = Göricek',
+          'Söyleyerek = Söyleyarak',
+        ],
+        correctIndex: 0,
+        explanation:
+          'y kaynaştırma sesi "oturmayacak" sözcüğünde önceki a sesini ı\'ya daraltır ve -acak başındaki a sesini düşürerek "oturmıycak" şeklinde okunmasını sağlar.',
+      },
+    ],
+    voiceEvaluation: {
+      instruction:
+        'Konuşma dilindeki doğal ünlü daralmasına dikkat ederek cümleyi akıcı biçimde okuyun:',
+      targetSentence: 'Gelecek hafta anlayarak söyleyecek ve gülecek zamanlar olacak.',
+      minAccuracy: 60,
+    },
+  },
+
   // ==================== ÜNİTE 2: ÜNSÜZLER VE AKICILIK KURALLARI ====================
   {
     id: 'unsuz-yumusak-g',
-    order: 9,
+    order: 10,
     unitNumber: 2,
     unitTitle: 'Ünite 2 · Ünsüzler ve Akıcılık Kuralları',
     symbol: 'Ğ',
-    title: 'Seviye 9: Yumuşak G (Ğ) Kuralı',
+    title: 'Seviye 10: Yumuşak G (Ğ) Kuralı',
     subtitle: 'Ünlü Uzatma ve Yumuşak Geçiş Köprüsü',
     phoneticClassification: 'Sessiz Uzatıcı · Yumuşak Geçiş Ünsüzü',
     mouthPosture:
@@ -1136,11 +1262,11 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
   },
   {
     id: 'unsuz-r',
-    order: 10,
+    order: 11,
     unitNumber: 2,
     unitTitle: 'Ünite 2 · Ünsüzler ve Akıcılık Kuralları',
     symbol: 'R',
-    title: 'Seviye 10: R Harfi ve Son Ses Yumuşatması',
+    title: 'Seviye 11: R Harfi ve Son Ses Yumuşatması',
     subtitle: 'Dil Ucu Titreşimi ve Kelime Sonu R Dengesi',
     phoneticClassification: 'Akıcı · Dil Ucu Titrek Ünsüz',
     mouthPosture:
@@ -1184,11 +1310,11 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
   },
   {
     id: 'unsuz-s-c',
-    order: 11,
+    order: 12,
     unitNumber: 2,
     unitTitle: 'Ünite 2 · Ünsüzler ve Akıcılık Kuralları',
     symbol: 'Ş · Ç',
-    title: 'Seviye 11: Ş ve Ç Ünsüzleri',
+    title: 'Seviye 12: Ş ve Ç Ünsüzleri',
     subtitle: 'Islıksız Net Boğumlanma ve Dudak Çevikliği',
     phoneticClassification: 'Sert · Ön Damak Sürtünmeli / Patlamalı',
     mouthPosture:
@@ -1232,11 +1358,11 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
   },
   {
     id: 'kural-ulama',
-    order: 12,
+    order: 13,
     unitNumber: 2,
     unitTitle: 'Ünite 2 · Ünsüzler ve Akıcılık Kuralları',
     symbol: 'Ulama',
-    title: 'Seviye 12: Ulama ve Konuşma Ritmi',
+    title: 'Seviye 13: Ulama ve Konuşma Ritmi',
     subtitle: 'Sözcükleri Birbirine Bağlayan Melodik Akış',
     phoneticClassification: 'Bürünsel Akıcılık Kuralı (Liaison)',
     mouthPosture:

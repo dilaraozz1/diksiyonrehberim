@@ -419,7 +419,7 @@ export const DictionGuide: React.FC<DictionGuideProps> = ({
         {/* LEFT COLUMN: Progressive Level Path */}
         <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
           {[
-            { unitTitle: 'Ünite 1 · Ünlü Harfler (A–Ü)', levels: unit1Levels },
+            { unitTitle: 'Ünite 1 · Ünlü Harfler ve Kuralları', levels: unit1Levels },
             { unitTitle: 'Ünite 2 · Ünsüzler ve Akıcılık', levels: unit2Levels },
           ].map((unit) => (
             <div

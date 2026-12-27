@@ -1,7 +1,16 @@
 import React, { useState, useRef } from 'react';
 import { PracticeHistoryItem, PronunciationEvaluation } from '../types';
 import { VoiceAnalysisPanel } from './VoiceAnalysisPanel';
-import { Mic, Play, Pause, Clock, CheckCircle2, Sparkles } from 'lucide-react';
+import {
+  Mic,
+  Play,
+  Pause,
+  Clock,
+  CheckCircle2,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 
 interface FreePracticeStudioProps {
   history: PracticeHistoryItem[];
@@ -16,33 +25,143 @@ interface FreePracticeStudioProps {
 const PRESET_PRACTICE_SENTENCES = [
   {
     id: 'p1',
-    category: 'Günlük Nezaket · A1',
-    text: 'Gününüz aydın ve bereketli olsun, çok teşekkür ederim.',
+    category: '01 · A Sesi – Abana’dan Adana’ya',
+    text: "Abana'dan Adana'ya abarta abarta apar topar ahlatla ağdalı avuntuya ahmak Ahmet'in avandalıklarını aparanlardan Acar Abdullah ile aptal Abdi akşam akşam bize geldi.",
   },
   {
     id: 'p2',
-    category: 'İstanbul Gezisi · A2',
-    text: 'Boğaz kıyısında yürürken taze demlenmiş bir bardak çay içtik.',
+    category: '02 · T-K Sesi – Takatukacı',
+    text: 'Al bu tıkı tıkıları takatukacıya takatukalatmaya götür. Takatukacı takatukaları takatukalatmam derse takatukaları takatukacıdan takatukalatmadan al getir.',
   },
   {
     id: 'p3',
-    category: 'Yumuşak G Egzersizi · B1',
-    text: 'Öğretmenimiz dağdaki doğa yürüyüşünde bağ evine sığındı.',
+    category: '03 · A Sesi – Adalardan Adalara',
+    text: "Adalardan adalara adanan Adanalı abruşun abarta abarta ahlatlı ağdacının avutucu avuntucu ahmak aptal Abdurrahman'ın apraşı ağır ağır gidiyordu.",
   },
   {
     id: 'p4',
-    category: 'İş ve Toplantı · B1',
-    text: 'Yeni projenin kullanıcı deneyimi tasarımını gelecek hafta paylaşacağız.',
+    category: '04 · O Sesi – Ok Meydanı',
+    text: "Ok meydanından Oğuz eline otostop yap. Oltu'da volta at. Olta al. Orhangazi'de Orhan Elili Orhan'a otostopçuluk öğret. Sonra da Osmancıklı Osman'a o toydu, fotoydu, lotoydu say dök.",
   },
   {
     id: 'p5',
-    category: 'Restoran ve Lezzet · A2',
-    text: 'Afiyet olsun, közde pişmiş ızgara köfte ve yayık ayranı harika görünüyor.',
+    category: '05 · U Sesi – Uluborlulu Ulviye',
+    text: "Uluborlulu utangaç Ulviye ile Urlalı uğursuz Ulvi uğraşa uğraşa Urfa'daki urgancıları uzun uzun ulam ulam urgan sattılar.",
   },
   {
     id: 'p6',
-    category: 'İleri Diksiyon · B2',
-    text: 'İstanbul Türkçesinde kelimeler melodik bir ahenkle ve net vurgularla telaffuz edilir.',
+    category: '06 · İ Sesi – İbibikler',
+    text: "İbibiklerin ibibiklerini iyice iyileştirmek için İstinyeli istifçi İbiş'in istif istiridyelerini mi yoksa İskilipli İspinoz işportacı İshak'ın işliğindeki ibrişimler mi daha iyi bilemiyorum.",
+  },
+  {
+    id: 'p7',
+    category: '07 · E Sesi – Eleştirmen Eşref',
+    text: "Eğer eleştirel eleştirmen Eşref ile Edremitli Bedri'yi Ege'nin en iyi eğercisi biliyorlarsa ben de en iyi Ermenekli Erdem Ergeni'nin en iyi elektrikçisidir derim.",
+  },
+  {
+    id: 'p8',
+    category: '08 · Ö-Ü Sesi – Özdemir ve Özakman',
+    text: "Özellikle özerklik üzerine Özdemir'e özgü özgün ve özgül özellikleri izleyen Özbekli Özcan'la Özakman ızgan usken özülken ozonlara ozanlara uzanarak ezeli üzüntülerini azalttılar azalttılar, sonra da kuşları azad ederek yan gelip yattılar.",
+  },
+  {
+    id: 'p9',
+    category: '09 · P Sesi – Pülverizatör',
+    text: "Pınarbaşılı pimpirik pompacı Pötürgeli Pazvantoğlu pusaççı Paskalya'dan palaskasız pis bıyık Pascal Pasin, pülümsürlülere pülverizatörün Türkçesini satmış. Pülverizatörün Türkçesi mi ne? Püskürteç.",
+  },
+  {
+    id: 'p10',
+    category: '10 · M Sesi – Marmara Mermercileri',
+    text: "Marmara'daki karmakarışık mermerciler mermerciliği meslek edinmişler ama Mamak'taki mamacılar manyetizmacılıkla marmelatçılığı meslek edinememişler.",
+  },
+  {
+    id: 'p11',
+    category: '11 · V Sesi – Veli ve Vahit',
+    text: "Gııbırcı Veli ile vıdı vıdıcı Veli, Veli'nin nimeti Batman Vahit'e vilayette veda edip vefaya doğru vaveylasız velevasız velespitle volta vururlarken voleybolcu Vatran, virtüöz vicdani ve viranşehirli vatansever viyolonselist Vecibe ile karşılaştılar.",
+  },
+  {
+    id: 'p12',
+    category: '12 · S-Z Sesi – Sazende Şazi',
+    text: "Sazende Şazi ile Zifoz Zihni zaman zaman sizin sokağın sağ köşesinde sinsi sinsi fiskoslaşarak sizi zibidi Suzi'ye sonsuz ve sorumsuz bir hayasızlıkla ikide bir şikayet ederler.",
+  },
+  {
+    id: 'p13',
+    category: '13 · Ş Sesi – Şavşatlı Şaban',
+    text: 'Şavşatlı Şaban şakır şakır şaldır şupşakçı şekip bir de şıp sevdi Şehime şifahaneden şeytan kuşu mu, şömine masası mı, masa şemsiyesi mi, şoson mu, şezlong mu ne bir şeyler almaya gittiler.',
+  },
+  {
+    id: 'p14',
+    category: '14 · Ş-S Sesi – Şu Köşe Yaz Köşesi',
+    text: 'Şu köşe yaz köşesi, şu köşe kış köşesi, ortada boş su şişesi.',
+  },
+  {
+    id: 'p15',
+    category: '15 · Ş-P Sesi – Paşa Tası',
+    text: 'Paşa tası ile beş tas hoşaf, Şemse Paşa pasajında üç tas hoşaf.',
+  },
+  {
+    id: 'p16',
+    category: '16 · Ç Sesi – Çatalcalı Topal Çoban',
+    text: 'Çatalcada topal çoban çatal yapar, çatal satar. Nesi için Çatalcada topal çoban çatal yapar, çatal satar? Karı için Çatalcada topal çoban çatal yapar, çatal satar.',
+  },
+  {
+    id: 'p17',
+    category: '17 · N Sesi – Namlı Nallıhan',
+    text: "Namlı Nallıhan nesinin nallalarını nazikane nergis satan nöbet şekeri alan Nezaket'e vermesine ne dersin?",
+  },
+  {
+    id: 'p18',
+    category: '18 · R Sesi – Rizeli Remzi',
+    text: "Ramazan'da Rizeli Remzi rüküş Rümeysa'ya rastlamış da römorkör riziko rokoko rühülkudüs, rüzgar gülü, rıhzır, rehabilitasyon, rızk, rot, rop, rint, ring, ray ve radyoaktivite nedir diye sormuş.",
+  },
+  {
+    id: 'p19',
+    category: '19 · Z-S Sesi – Samanı Saklayan Zihni',
+    text: 'Zamanı gelsin diye samanı saklayan Zihni, saatinin zembereğinden saman sarısı seslerin serpildiğini hissedince zır zır ağladı.',
+  },
+  {
+    id: 'p20',
+    category: '20 · D Sesi – Vedat’ı Caddede Durdurdum',
+    text: "Vedat'ı cadde de durdurdum da dedim ki şu dar dünyada delilerle dertli dedeler için de dindindin durdun da kendi derdini döküp dereden tepeden dört çift lakırtı edecek bir hem derdi neden bulamadın?",
+  },
+  {
+    id: 'p21',
+    category: '21 · K-G Sesi – Galata Kulesi Kahvecisi',
+    text: 'Galata Kulesi kapısı karşısındaki kuru kahvecinin gagası çıkık dişi kırık kurbağa kapalı kara koncolos kalfası halkı karışıklığa getirip kahveye kavruk kakule kırığı kattı.',
+  },
+  {
+    id: 'p22',
+    category: '22 · B-D-T Sesi – Batıtepe',
+    text: "Batıtepe'de tahta depo dibinde beytufe teden putlu dede tekkesinden matrut bitli Vedat dar derede tatlı duttan dürülüp pide yutup pösteki tidede dört ayda dört türlü derde tutuldu.",
+  },
+  {
+    id: 'p23',
+    category: '23 · L-A Sesi – Aladana',
+    text: 'Elalem bir aladana aldı, aladanalandı da biz bir aladana alıp aladanalanamadık. Eller bazmalamandı da biz bazlanamadık.',
+  },
+  {
+    id: 'p24',
+    category: '24 · K Sesi – Kırk Kırık Küp',
+    text: 'Kırk kırık küp, kırkının da kulbu kırık kara küp.',
+  },
+  {
+    id: 'p25',
+    category: '25 · M-Ş Sesi – Mahkemeleşmiş mi',
+    text: 'Yemişlememiş mahkemeye gitmiş, mahkemeleşmiş mi mahkemeleşmemiş mi?',
+  },
+  {
+    id: 'p26',
+    category: '26 · K-L-R Sesi – Dal ve Kartal',
+    text: 'Şu karşıda bir dal, dalda bir kartal. Dal sarkar, kartal kalkar; kartal kalkar, dal sarkar. Kantar tartar.',
+  },
+  {
+    id: 'p27',
+    category: '27 · K-R Sesi – Kara Kuru Kavak',
+    text: 'Şu karşıda kara kuru kavak, karardı mı ey kara kuru kavak, sarardı mı ey kara kuru kavak?',
+  },
+  {
+    id: 'p28',
+    category: '28 · S-K-M Sesi – Yoğurdu Sarımsaklasak',
+    text: 'Bu yoğurdu sarımsaklasak da mı saklasak, sarımsaklamasak da mı saklasak? Bu yoğurdu mayalamalı da mı saklamalı, mayalamamalı da mı saklamalı?',
   },
 ];
 
@@ -56,6 +175,10 @@ export const FreePracticeStudio: React.FC<FreePracticeStudioProps> = ({
   const [playingHistoryId, setPlayingHistoryId] = useState<string | null>(null);
   const historyAudioRef = useRef<HTMLAudioElement | null>(null);
 
+  const activePresetIndex = PRESET_PRACTICE_SENTENCES.findIndex(
+    (preset) => preset.text === activeSentence
+  );
+
   const handleApplyCustomSentence = () => {
     const trimmed = customDraft.trim();
     if (!trimmed) return;
@@ -66,6 +189,14 @@ export const FreePracticeStudio: React.FC<FreePracticeStudioProps> = ({
   const handleSelectPreset = (preset: (typeof PRESET_PRACTICE_SENTENCES)[number]) => {
     setActiveSentence(preset.text);
     setActiveCategory(preset.category);
+  };
+
+  const handleStepPreset = (direction: -1 | 1) => {
+    const currentIndex = activePresetIndex === -1 ? 0 : activePresetIndex;
+    const nextIndex =
+      (currentIndex + direction + PRESET_PRACTICE_SENTENCES.length) %
+      PRESET_PRACTICE_SENTENCES.length;
+    handleSelectPreset(PRESET_PRACTICE_SENTENCES[nextIndex]);
   };
 
   const handleToggleHistoryAudio = (item: PracticeHistoryItem) => {
@@ -146,7 +277,7 @@ export const FreePracticeStudio: React.FC<FreePracticeStudioProps> = ({
               type="button"
               onClick={handleApplyCustomSentence}
               disabled={!customDraft.trim()}
-              className="w-full py-2.5 px-4 bg-[#1E1B4B] hover:bg-[#312E81] disabled:bg-stone-300 text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer disabled:cursor-not-allowed"
+              className="w-full py-2.5 px-4 bg-[#1E1B4B] hover:bg-[#312E81] disabled:bg-stone-300 text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
             >
               Bu Cümleyi Stüdyoya Aktar
             </button>
@@ -154,13 +285,35 @@ export const FreePracticeStudio: React.FC<FreePracticeStudioProps> = ({
 
           {/* Preset Practice Sentences List */}
           <div className="bg-white border border-[#E2DDD5] rounded-2xl p-5 shadow-2xs space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#1E1B4B]">Hazır Çalışma Cümleleri</h3>
-              <span className="text-xs text-stone-400 font-mono tabular-nums">
-                {PRESET_PRACTICE_SENTENCES.length} cümle
-              </span>
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-bold text-[#1E1B4B]">Hazır Çalışma Cümleleri</h3>
+                <span className="text-xs text-stone-400 font-mono tabular-nums">
+                  {activePresetIndex >= 0
+                    ? `${activePresetIndex + 1} / ${PRESET_PRACTICE_SENTENCES.length} seçili`
+                    : `${PRESET_PRACTICE_SENTENCES.length} cümle`}
+                </span>
+              </div>
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleStepPreset(-1)}
+                  aria-label="Önceki cümle"
+                  className="p-1.5 rounded-lg border border-[#E2DDD5] bg-[#FAF8F5] hover:border-[#1E1B4B] text-[#1E1B4B] transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepPreset(1)}
+                  aria-label="Sonraki cümle"
+                  className="p-1.5 rounded-lg border border-[#E2DDD5] bg-[#FAF8F5] hover:border-[#1E1B4B] text-[#1E1B4B] transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
               {PRESET_PRACTICE_SENTENCES.map((preset) => {
                 const isSelected = activeSentence === preset.text;
                 return (
@@ -174,10 +327,10 @@ export const FreePracticeStudio: React.FC<FreePracticeStudioProps> = ({
                         : 'bg-[#FAF8F5] border-[#EAE6DF] hover:border-stone-300 text-stone-700'
                     }`}
                   >
-                    <span className="block text-[11px] font-semibold text-[#059669]">
+                    <span className="block text-[11px] font-semibold text-[#059669] font-mono tabular-nums">
                       {preset.category}
                     </span>
-                    <span className="block text-xs font-medium leading-relaxed">
+                    <span className="block text-xs font-medium leading-relaxed line-clamp-3">
                       {preset.text}
                     </span>
                   </button>

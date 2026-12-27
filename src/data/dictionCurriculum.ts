@@ -576,10 +576,10 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     unitTitle: 'Ünite 1 · Ünlü Harfler (Sesliler)',
     symbol: 'İ',
     title: 'Seviye 4: İ Ünlüsü (Noktalı İ)',
-    subtitle: 'İnce-Dar Netlik ve I–İ Karşıtlığı',
-    phoneticClassification: 'İnce · Düz · Dar Ünlü',
+    subtitle: 'İ: Düz, dar, ön dil ünlüsüdür',
+    phoneticClassification: 'Düz · Dar · Ön Dil Ünlüsü',
     mouthPosture:
-      'Dudak köşeleri hafifçe yanlara çekilir, dilin ön sırtı sert damağa yükselir. Hava dar bir kanaldan berrak ve tiz bir tınıyla çıkar.',
+      'Dudaklar dar biçimde açıktır. Dilin ön kısmı öne doğru biraz kabarır, iki yanı üst sıra dişlerin kenarına değer.',
     keyRule:
       'Noktalı İ, Türkçenin en ince ve parlak ünlüsüdür. Özellikle I ve İ seslerinin yan yana veya yakın hecelerde bulunduğu cümlelerde dilin ön-arka geçişi çevik olmalıdır.',
     commonMistakes: [
@@ -592,6 +592,68 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
       { written: 'Bilim', pronounced: 'Bi-lim', note: 'İnce L ile uyumlu parlak İ' },
       { written: 'İyi', pronounced: 'İ-yi', note: 'Yumuşak Y köprüsüyle akıcı İ' },
     ],
+    detailedLesson: {
+      heading: 'İ: Düz, dar, ön dil ünlüsüdür',
+      intro:
+        'Dudaklar dar biçimde açıktır. Dilin ön kısmı öne doğru biraz kabarır, iki yanı üst sıra dişlerin kenarına değer.',
+      sections: [
+        {
+          id: 'i-noktali-ornekler',
+          title: 'İ Ünlüsü Örnekleri',
+          words: [
+            { label: 'İyilik', spokenText: 'İyilik' },
+            { label: 'İçişleri', spokenText: 'İçişleri' },
+            { label: 'İncir', spokenText: 'İncir' },
+            { label: 'İplikçi', spokenText: 'İplikçi' },
+            { label: 'İskambil', spokenText: 'İskambil' },
+            { label: 'Aile', spokenText: 'Aile' },
+            { label: 'Kilim', spokenText: 'Kilim' },
+            { label: 'Bilim', spokenText: 'Bilim' },
+            { label: 'Lise', spokenText: 'Lise' },
+          ],
+        },
+        {
+          id: 'i-noktali-yumusak-g',
+          title: 'İ Ünlüsünün Ğ ile birlikte kullanımı',
+          rules: [
+            {
+              label: 'İ + Ğ + İ',
+              description:
+                'Söyleyişte iki ünlü birbirine ulanır. Tek i sesi 2 ses birim uzunluğunda uzar.',
+            },
+            {
+              label: 'İ + Ğ + E',
+              description: 'Söyleyişte ğ, y sesine dönüşür.',
+            },
+            {
+              label: 'İ + Ğ + ÜNSÜZ',
+              description: "Söyleyişte ğ'den önceki i ünlüsü 1.5 ses birim uzunluğunda uzar.",
+            },
+          ],
+          words: [
+            { label: 'yiğit = yi:t', spokenText: 'yiğit' },
+            { label: 'siğil = si:l', spokenText: 'siğil' },
+            { label: 'diğer = diyer', spokenText: 'diğer' },
+            { label: 'ciğer = ciyer', spokenText: 'ciğer' },
+            { label: 'iğne = i:ne', spokenText: 'iğne' },
+            { label: 'iğde = i:de', spokenText: 'iğde' },
+            { label: 'çiğdem = çi:dem', spokenText: 'çiğdem' },
+          ],
+        },
+        {
+          id: 'i-noktali-yabanci-uzun',
+          description: 'Dilimize yabancı dillerden geçmiş bazı sözcüklerde i sesi uzundur:',
+          words: [
+            { label: 'mi:de', spokenText: 'mide' },
+            { label: 'endi:şe', spokenText: 'endişe' },
+            { label: 'isti:fa', spokenText: 'istifa' },
+            { label: 'i:lan', spokenText: 'ilan' },
+            { label: 'yemi:n etmek', spokenText: 'yemin etmek' },
+            { label: 'i:da:m etmek', spokenText: 'idam etmek' },
+          ],
+        },
+      ],
+    },
     quiz: [
       {
         id: 'q-i2-1',
@@ -625,10 +687,10 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     unitTitle: 'Ünite 1 · Ünlü Harfler (Sesliler)',
     symbol: 'O',
     title: 'Seviye 5: O Ünlüsü',
-    subtitle: 'Yuvarlak Dudak Şekli ve Tok Çıkış',
-    phoneticClassification: 'Kalın · Yuvarlak · Geniş Ünlü',
+    subtitle: 'O: Yuvarlak, geniş, arka dil ünlüsüdür',
+    phoneticClassification: 'Yuvarlak · Geniş · Arka Dil Ünlüsü',
     mouthPosture:
-      'Dudaklar belirgin biçimde öne uzatılarak yuvarlak bir halka oluşturur, dil geriye çekilir ve ağız boşluğu genişler.',
+      'Çene aşağı doğru hafif sarkık, dil ucu ağız boşluğunun içinde serbest, dil sırtı arka damağa doğru hafif kabarıktır. Dudakların alt ve üst köşeleri birbirine yaklaşır, dudaklar öne doğru uzar, küçük bir yuvarlak gibi olur.',
     keyRule:
       'Türkçe kökenli sözcüklerde "O" ünlüsü (şimdiki zaman "-yor" eki hariç) yalnızca ilk hecede bulunur. Dudakların yuvarlaklığı tam verilmezse ses bozulup "a" veya "ö"ye yaklaşır.',
     commonMistakes: [
@@ -641,6 +703,71 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
       { written: 'Sonbahar', pronounced: 'Son-ba-har', note: 'Yuvarlak O’dan düz A’ya temiz geçiş' },
       { written: 'Doğru', pronounced: 'Doo-ru', note: 'Ğ ile bir ses uzayan yumuşak O' },
     ],
+    detailedLesson: {
+      heading: 'O: Yuvarlak, geniş, arka dil ünlüsüdür',
+      intro: '2 çeşit O vardır:',
+      introBullets: ['Kalın O', 'İnce O'],
+      sections: [
+        {
+          id: 'kalin-o',
+          title: 'Kalın O',
+          description:
+            'Çene aşağı doğru hafif sarkık, dil ucu ağız boşluğunun içinde serbest, dil sırtı arka damağa doğru hafif kabarıktır. Dudakların alt ve üst köşeleri birbirine yaklaşık, dudaklar öne doğru uzar, küçük bir yuvarlak gibi olur.',
+          words: [
+            { label: 'Ot', spokenText: 'Ot' },
+            { label: 'Ova', spokenText: 'Ova' },
+            { label: 'Orman', spokenText: 'Orman' },
+            { label: 'Otlak', spokenText: 'Otlak' },
+            { label: 'Okyanus', spokenText: 'Okyanus' },
+          ],
+        },
+        {
+          id: 'ince-o',
+          title: 'İnce O',
+          description:
+            "Çıkış biçimi kalın O'ya benzer. Sadece, dil arkaya doğru değil de az daha öne doğru kabarır. Dilimizde yabancı kökenli kelimelerde bulunur.",
+          words: [
+            { label: 'Lokomotif', spokenText: 'Lokomotif' },
+            { label: 'Alkol', spokenText: 'Alkol' },
+            { label: 'Psikolog', spokenText: 'Psikolog' },
+            { label: 'Sosyolog', spokenText: 'Sosyolog' },
+            { label: 'Lokma', spokenText: 'Lokma' },
+          ],
+        },
+        {
+          id: 'o-yumusak-g',
+          title: 'O Ünlüsünün Ğ ile birlikte kullanımı',
+          rules: [
+            {
+              label: 'O + Ğ + Ünlü',
+              description: 'O + Ğ + Ünlü dizisini sadece a ve u ünlüleri izler. İki ünlü birbirine ulanır.',
+            },
+            {
+              label: 'O + Ğ + ÜNSÜZ',
+              description: "Söyleyişte ğ'den önceki o ünlüsü 2 ses birimi uzunluğunda uzar.",
+            },
+          ],
+          words: [
+            { label: 'doğa = doa', spokenText: 'doğa' },
+            { label: 'oğul = oul', spokenText: 'oğul' },
+            { label: 'doğu = dou', spokenText: 'doğu' },
+            { label: 'koğuş = kouş', spokenText: 'koğuş' },
+            { label: 'doğum = doum', spokenText: 'doğum' },
+            { label: 'oğlak = o:lak', spokenText: 'oğlak' },
+            { label: 'oğlan = o:lan', spokenText: 'oğlan' },
+            { label: 'doğmak = do:mak', spokenText: 'doğmak' },
+            { label: 'boğmak = bo:mak', spokenText: 'boğmak' },
+          ],
+          subgroups: [
+            {
+              id: 'o-yumusak-g-istisna',
+              description: 'İSTİSNA:',
+              words: [{ label: 'SONRA = SO:RA', spokenText: 'sonra' }],
+            },
+          ],
+        },
+      ],
+    },
     quiz: [
       {
         id: 'q-o-1',
@@ -674,10 +801,10 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     unitTitle: 'Ünite 1 · Ünlü Harfler (Sesliler)',
     symbol: 'Ö',
     title: 'Seviye 6: Ö Ünlüsü',
-    subtitle: 'Ön Yuvarlak Boğumlanma ve O–Ö Farkı',
-    phoneticClassification: 'İnce · Yuvarlak · Geniş Ünlü',
+    subtitle: 'Ö: Yuvarlak, geniş, ön dil ünlüsüdür',
+    phoneticClassification: 'Yuvarlak · Geniş · Ön Dil Ünlüsü',
     mouthPosture:
-      'Dil "E" harfindeki gibi öndedir, dudaklar ise "O" harfindeki gibi öne doğru yuvarlanır. Yani dil önde, dudaklar yuvarlaktır.',
+      'Dudaklar öne doğru uzar, yuvarlak bir biçim alır, küçük bir yuvarlak gibi olur. Dil sırtı öne doğru kalkıktır.',
     keyRule:
       'Ö sesi, O sesinin ince karşılığıdır. Yabancı konuşmacılar veya acele konuşanlar Ö’yü O’ya ya da E’ye kaydırabilir. Dudak yuvarlaklığı ile dilin ön konumunu aynı anda korumak temel kuraldır.',
     commonMistakes: [
@@ -690,6 +817,47 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
       { written: 'Öğrenci', pronounced: 'Öö-ren-ci', note: 'Ğ etkisiyle yumuşakça uzayan Ö' },
       { written: 'Gökyüzü', pronounced: 'Gök-yü-zü', note: 'Ö’den Ü’ye pürüzsüz yuvarlak geçiş' },
     ],
+    detailedLesson: {
+      heading: 'Ö: Yuvarlak, geniş, ön dil ünlüsüdür',
+      intro:
+        'Dudaklar öne doğru uzar, yuvarlak bir biçim alır, küçük bir yuvarlak gibi olur. Dil sırtı öne doğru kalkıktır.',
+      sections: [
+        {
+          id: 'o-noktali-ornekler',
+          title: 'Ö Ünlüsü Örnekleri',
+          words: [
+            { label: 'Söz', spokenText: 'Söz' },
+            { label: 'Göz', spokenText: 'Göz' },
+            { label: 'Ödenek', spokenText: 'Ödenek' },
+            { label: 'Örtü', spokenText: 'Örtü' },
+            { label: 'Öbek', spokenText: 'Öbek' },
+            { label: 'Ödünç', spokenText: 'Ödünç' },
+            { label: 'Öykü', spokenText: 'Öykü' },
+          ],
+        },
+        {
+          id: 'o-noktali-yumusak-g',
+          title: 'Ö ünlüsü Ğ ile birlikte kullanımı',
+          rules: [
+            {
+              label: 'Ö + Ğ + ÜNLÜ',
+              description: 'Ö + Ğ + E ve Ö + Ğ + Ü iki ünlü birbirine ulanarak söylenir.',
+            },
+            {
+              label: 'Ö + Ğ + ÜNSÜZ',
+              description: "Söylenişte ğ'den önce Ö ünlüsü iki ses birim uzar.",
+            },
+          ],
+          words: [
+            { label: 'Öğüt = öüt', spokenText: 'Öğüt' },
+            { label: 'Öğün = öün', spokenText: 'Öğün' },
+            { label: 'Söğüt = söüt', spokenText: 'Söğüt' },
+            { label: 'Öğretmen = ö:retmen', spokenText: 'Öğretmen' },
+            { label: 'Öğrenci = ö:renci', spokenText: 'Öğrenci' },
+          ],
+        },
+      ],
+    },
     quiz: [
       {
         id: 'q-o2-1',
@@ -723,10 +891,10 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     unitTitle: 'Ünite 1 · Ünlü Harfler (Sesliler)',
     symbol: 'U',
     title: 'Seviye 7: U Ünlüsü',
-    subtitle: 'Dar Yuvarlak Dudak Kanalı ve Derin Tını',
-    phoneticClassification: 'Kalın · Yuvarlak · Dar Ünlü',
+    subtitle: 'U: Yuvarlak, dar, arka dil ünlüsüdür',
+    phoneticClassification: 'Yuvarlak · Dar · Arka Dil Ünlüsü',
     mouthPosture:
-      'Dudaklar O harfine göre daha çok büzülür ve öne uzatılır; dilin arka kısmı yumuşak damağa yükselir, çene aralığı dardır.',
+      'Dudaklar öne doğru uzar, yuvarlak bir biçim alır. Ağız az açık durumdadır. Dil, ardı damağa doğru, öteki arka dil ünlülerinin çıkışında olduğundan daha çok kalkıktır.',
     keyRule:
       'U ünlüsü derin, tok ve dar yuvarlak bir sestir. Dudaklar yeterince ileri uzatılmazsa ses sönükleşir ve "ı"ya kayar.',
     commonMistakes: [
@@ -739,6 +907,62 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
       { written: 'Uzun', pronounced: 'U-zun', note: 'Akıcı Z ile uyumlu tok U' },
       { written: 'Huzur', pronounced: 'Hu-zur', note: 'Son R yumuşak biter' },
     ],
+    detailedLesson: {
+      heading: 'U: Yuvarlak, dar, arka dil ünlüsüdür',
+      intro:
+        'Dudaklar öne doğru uzar, yuvarlak bir biçim alır. Ağız az açık durumdadır. Dil, ardı damağa doğru, öteki arka dil ünlülerinin çıkışında olduğundan daha çok kalkıktır.',
+      sections: [
+        {
+          id: 'u-ornekler',
+          title: 'U Ünlüsü Örnekleri',
+          words: [
+            { label: 'Kulak', spokenText: 'Kulak' },
+            { label: 'Uzak', spokenText: 'Uzak' },
+            { label: 'Ucuz', spokenText: 'Ucuz' },
+            { label: 'Ulaştırma', spokenText: 'Ulaştırma' },
+            { label: 'Uzun', spokenText: 'Uzun' },
+            { label: 'Uzunluk', spokenText: 'Uzunluk' },
+          ],
+        },
+        {
+          id: 'u-yumusak-g',
+          title: 'U ünlüsünün Ğ ile kullanımı',
+          rules: [
+            {
+              label: 'U + Ğ + ÜNLÜ',
+              description:
+                'U + Ğ + U dizisini sadece u ünlüsü izler. İki ünlü birbirine ulanarak söylenir.',
+            },
+            {
+              label: 'U + Ğ + ÜNSÜZ',
+              description: "Söyleyişte ğ'den önceki u ünlüsü iki ses birimi uzunluğunda uzar.",
+            },
+          ],
+          words: [
+            { label: 'Uğultu = uultu', spokenText: 'Uğultu' },
+            { label: 'Uğur = uur', spokenText: 'Uğur' },
+            { label: 'Kuğu = kuu', spokenText: 'Kuğu' },
+            { label: 'Uğraşmak = u:raşmak', spokenText: 'Uğraşmak' },
+            { label: 'Buğday = bu:day', spokenText: 'Buğday' },
+          ],
+        },
+        {
+          id: 'u-onemli-not',
+          title: 'ÖNEMLİ NOT',
+          description:
+            'Türkçede ince "u" diye ayrı bir harf bulunmasa da diksiyon kurallarına göre Arapça ve Farsça kökenli kelimelerde ince "k, g, l" harflerinin yanında gelen "u" sesleri, "u" ile "ü" arası ince ve yumuşak bir tonda telaffuz edilir.',
+          words: [
+            { label: 'Mahkum', spokenText: 'Mahkum' },
+            { label: 'Sükunet', spokenText: 'Sükunet' },
+            { label: 'Hükümet', spokenText: 'Hükümet' },
+            { label: 'Billur', spokenText: 'Billur' },
+            { label: 'Hukuka', spokenText: 'Hukuka' },
+            { label: 'Vücudu', spokenText: 'Vücudu' },
+            { label: 'Kabul etmek', spokenText: 'Kabul etmek' },
+          ],
+        },
+      ],
+    },
     quiz: [
       {
         id: 'q-u1-1',
@@ -772,10 +996,10 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
     unitTitle: 'Ünite 1 · Ünlü Harfler (Sesliler)',
     symbol: 'Ü',
     title: 'Seviye 8: Ü Ünlüsü',
-    subtitle: 'İnce Dar Yuvarlak Çıkış ve Ünlüler Finali',
-    phoneticClassification: 'İnce · Yuvarlak · Dar Ünlü',
+    subtitle: 'Ü: Yuvarlak, dar, ön dil ünlüsüdür',
+    phoneticClassification: 'Yuvarlak · Dar · Ön Dil Ünlüsü',
     mouthPosture:
-      'Dil "İ" harfindeki gibi öne yükselir, dudaklar ise ıslık çalar gibi öne büzülür. En dar ve ince yuvarlak ünlüdür.',
+      'Dudaklar öne doğru uzar, yuvarlak bir biçim alır ve büzülür. Dilin ön sırtı sert damağa doğru yükselir.',
     keyRule:
       'Ü harfi, U harfinin ince eşidir. Dudaklar büzülmezse "i"ye, dil geriye kayarsa "u"ya dönüşür. Bu seviyeyi tamamladığınızda Türkçenin 8 ünlüsünü eksiksiz bitirmiş olacaksınız!',
     commonMistakes: [
@@ -788,6 +1012,51 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
       { written: 'Kültür', pronounced: 'Kül-tür', note: 'İki hecede de büzük dudak korunur' },
       { written: 'Teşekkür', pronounced: 'Te-şek-kür', note: 'Son hecede vurgu ve net Ü' },
     ],
+    detailedLesson: {
+      heading: 'Ü: Yuvarlak, dar, ön dil ünlüsüdür',
+      intro:
+        'Dudaklar öne doğru uzar, yuvarlak bir biçim alır ve büzülür. Dilin ön sırtı sert damağa doğru yükselir.',
+      sections: [
+        {
+          id: 'u-noktali-ornekler',
+          title: 'Ü Ünlüsü Örnekleri',
+          words: [
+            { label: 'Ümit', spokenText: 'Ümit' },
+            { label: 'Üçüz', spokenText: 'Üçüz' },
+            { label: 'Ücret', spokenText: 'Ücret' },
+            { label: 'Üniversite', spokenText: 'Üniversite' },
+            { label: 'Üzüm', spokenText: 'Üzüm' },
+            { label: 'Ürün', spokenText: 'Ürün' },
+            { label: 'Ürdün', spokenText: 'Ürdün' },
+          ],
+        },
+        {
+          id: 'u-noktali-yumusak-g',
+          title: 'Ü ünlüsünün yumuşak g ile kullanımı',
+          rules: [
+            {
+              label: 'Ü + ğ + ünlü',
+              description: 'Sadece ü ünlüsü izler.',
+            },
+            {
+              label: 'Ü + ğ + ü',
+              description: 'İki ünlü birbirine ulanarak söylenir.',
+            },
+            {
+              label: 'Ü + ğ + ünsüz',
+              description:
+                "Söyleyişte yumuşak g'den önceki ü ünlüsü iki ses birimi uzunluğunda uzar.",
+            },
+          ],
+          words: [
+            { label: 'Düğün → düün', spokenText: 'Düğün' },
+            { label: 'Düğüm → Düüm', spokenText: 'Düğüm' },
+            { label: 'Güğüm → Güüm', spokenText: 'Güğüm' },
+            { label: 'Düğme → Dü:me', spokenText: 'Düğme' },
+          ],
+        },
+      ],
+    },
     quiz: [
       {
         id: 'q-u2-1',

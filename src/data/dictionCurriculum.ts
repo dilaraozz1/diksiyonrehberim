@@ -305,56 +305,60 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
           description:
             'Çene açılır, dil ileri doğru uzanır, ucu alt dişlere dokunur, dil önü sert damağa yükselir, iki yanıyla üst sıra dişlerin kıyısına değecek kadar yaklaşır.',
           words: [
-            { label: 'Her', spokenText: 'Her' },
+            {
+              label: 'Her',
+              spokenText: 'Her',
+              audioUrl: '/assets/aistudio/Her.m4a_249bd885.mp4',
+            },
             {
               label: 'Sen',
               spokenText: 'Sen',
-              audioUrl: '/assets/aistudio/Sen.m4a_006adba8.mp4',
+              audioUrl: '/assets/aistudio/Sen.m4a_a6b9e69b.mp4',
             },
             {
               label: 'Ben',
               spokenText: 'Ben',
-              audioUrl: '/assets/aistudio/Ben.m4a_efc19c80.mp4',
+              audioUrl: '/assets/aistudio/Ben.m4a_f76433e1.mp4',
             },
             {
               label: 'Yer',
               spokenText: 'Yer',
-              audioUrl: '/assets/aistudio/Yer.m4a_99ea0b50.mp4',
+              audioUrl: '/assets/aistudio/Yer.m4a_dc566f1c.mp4',
             },
             {
               label: 'Berber',
               spokenText: 'Berber',
-              audioUrl: '/assets/aistudio/Berber.m4a_3ee47d94.mp4',
+              audioUrl: '/assets/aistudio/Berber.m4a_662d023b.mp4',
             },
             {
               label: 'Sel',
               spokenText: 'Sel',
-              audioUrl: '/assets/aistudio/Sel.m4a_fcb197b2.mp4',
+              audioUrl: '/assets/aistudio/Sel.m4a_b3cd7785.mp4',
             },
             {
               label: 'Kel',
               spokenText: 'Kel',
-              audioUrl: '/assets/aistudio/Kel.m4a_b732fd08.mp4',
+              audioUrl: '/assets/aistudio/Kel.m4a_ae6ceb1e.mp4',
             },
             {
               label: 'Mermer',
               spokenText: 'Mermer',
-              audioUrl: '/assets/aistudio/mermer_ab7bf54d.mp4',
+              audioUrl: '/assets/aistudio/Mermer.m4a_5a73fa67.mp4',
             },
             {
               label: 'Erken',
               spokenText: 'Erken',
-              audioUrl: '/assets/aistudio/Erken.m4a_b5b17bed.mp4',
+              audioUrl: '/assets/aistudio/Erken.m4a_acacfb55.mp4',
             },
             {
               label: 'Terbiye',
               spokenText: 'Terbiye',
-              audioUrl: '/assets/aistudio/Terbiye.m4a_589f2f3f.mp4',
+              audioUrl: '/assets/aistudio/Terbiye.m4a_10badbf6.mp4',
             },
             {
               label: 'Sersem',
               spokenText: 'Sersem',
-              audioUrl: '/assets/aistudio/sersem_f3f4cb1c.mp4',
+              audioUrl: '/assets/aistudio/Sersem.m4a_7075c6f4.mp4',
             },
           ],
         },

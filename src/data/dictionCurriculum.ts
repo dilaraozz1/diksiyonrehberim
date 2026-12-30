@@ -368,24 +368,96 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
           description:
             "Açık E'ye oranla ağız daha kapalı, dudaklar daha gergin ve söyleyiş noktası daha ileridedir.",
           words: [
-            { label: 'Kedi', spokenText: 'Kedi' },
-            { label: 'Kendi', spokenText: 'Kendi' },
-            { label: 'Kendi kendine', spokenText: 'Kendi kendine' },
-            { label: 'Mendil', spokenText: 'Mendil' },
-            { label: 'Temsil', spokenText: 'Temsil' },
-            { label: 'Belli', spokenText: 'Belli' },
-            { label: 'Belki', spokenText: 'Belki' },
-            { label: 'Cem', spokenText: 'Cem' },
-            { label: 'Benzer', spokenText: 'Benzer' },
-            { label: 'Benzin', spokenText: 'Benzin' },
-            { label: 'Elçilik', spokenText: 'Elçilik' },
-            { label: 'Büyükelçi', spokenText: 'Büyükelçi' },
-            { label: 'Mühendis', spokenText: 'Mühendis' },
-            { label: 'Pencere', spokenText: 'Pencere' },
-            { label: 'Tencere', spokenText: 'Tencere' },
-            { label: 'Önem', spokenText: 'Önem' },
-            { label: 'Önemli', spokenText: 'Önemli' },
-            { label: 'Şemsiye', spokenText: 'Şemsiye' },
+            {
+              label: 'Kedi',
+              spokenText: 'Kedi',
+              audioUrl: '/assets/aistudio/Kedi.m4a_b096de34.mp4',
+            },
+            {
+              label: 'Kendi',
+              spokenText: 'Kendi',
+              audioUrl: '/assets/aistudio/Kendi.m4a_457ee55d.mp4',
+            },
+            {
+              label: 'Kendi kendine',
+              spokenText: 'Kendi kendine',
+              audioUrl: '/assets/aistudio/Kendi_kendine.m4a_9e7ef0eb.mp4',
+            },
+            {
+              label: 'Mendil',
+              spokenText: 'Mendil',
+              audioUrl: '/assets/aistudio/Mendil.m4a_c4cd936d.mp4',
+            },
+            {
+              label: 'Temsil',
+              spokenText: 'Temsil',
+              audioUrl: '/assets/aistudio/Temsil.m4a_262c6acd.mp4',
+            },
+            {
+              label: 'Belli',
+              spokenText: 'Belli',
+              audioUrl: '/assets/aistudio/Belli.m4a_693c14d1.mp4',
+            },
+            {
+              label: 'Belki',
+              spokenText: 'Belki',
+              audioUrl: '/assets/aistudio/Belki.m4a_09d243a7.mp4',
+            },
+            {
+              label: 'Cem',
+              spokenText: 'Cem',
+              audioUrl: '/assets/aistudio/Cem.m4a_03622dd6.mp4',
+            },
+            {
+              label: 'Benzer',
+              spokenText: 'Benzer',
+              audioUrl: '/assets/aistudio/Benzer.m4a_35a5d8e0.mp4',
+            },
+            {
+              label: 'Benzin',
+              spokenText: 'Benzin',
+              audioUrl: '/assets/aistudio/Benzin.m4a_27162849.mp4',
+            },
+            {
+              label: 'Elçilik',
+              spokenText: 'Elçilik',
+              audioUrl: '/assets/aistudio/Elc_ilik.m4a_2dcd7099.mp4',
+            },
+            {
+              label: 'Büyükelçi',
+              spokenText: 'Büyükelçi',
+              audioUrl: '/assets/aistudio/Bu_yu_kelc_i.m4a_d1c544f9.mp4',
+            },
+            {
+              label: 'Mühendis',
+              spokenText: 'Mühendis',
+              audioUrl: '/assets/aistudio/Mu_hendis.m4a_d4a2cd2a.mp4',
+            },
+            {
+              label: 'Pencere',
+              spokenText: 'Pencere',
+              audioUrl: '/assets/aistudio/Pencere.m4a_73f15091.mp4',
+            },
+            {
+              label: 'Tencere',
+              spokenText: 'Tencere',
+              audioUrl: '/assets/aistudio/Tencere.m4a_ce314fca.mp4',
+            },
+            {
+              label: 'Önem',
+              spokenText: 'Önem',
+              audioUrl: '/assets/aistudio/O_nem.m4a_8c74592b.mp4',
+            },
+            {
+              label: 'Önemli',
+              spokenText: 'Önemli',
+              audioUrl: '/assets/aistudio/O_nemli.m4a_e5fbf8d5.mp4',
+            },
+            {
+              label: 'Şemsiye',
+              spokenText: 'Şemsiye',
+              audioUrl: '/assets/aistudio/S_emsiye.m4a_2ddbc8d9.mp4',
+            },
           ],
         },
         {
@@ -403,17 +475,43 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
             },
           ],
           words: [
-            { label: 'Eğer = Eyer', spokenText: 'Eğer' },
-            { label: 'Meğer = Meyer', spokenText: 'Meğer' },
-            { label: 'Değer = Deyer', spokenText: 'Değer' },
-            { label: 'Örneğin = Örneyin', spokenText: 'Örneğin' },
-            { label: 'Eğitim = Eytim', spokenText: 'Eğitim' },
+            {
+              label: 'Eğer = Eyer',
+              spokenText: 'Eğer',
+              audioUrl: '/assets/aistudio/Eyer.m4a_47f06dba.mp4',
+            },
+            {
+              label: 'Meğer = Meyer',
+              spokenText: 'Meğer',
+              audioUrl: '/assets/aistudio/Meyer.m4a_84d9aa1e.mp4',
+            },
+            {
+              label: 'Değer = Deyer',
+              spokenText: 'Değer',
+              audioUrl: '/assets/aistudio/Deyer.m4a_c14bd98b.mp4',
+            },
+            {
+              label: 'Örneğin = Örneyin',
+              spokenText: 'Örneğin',
+              audioUrl: '/assets/aistudio/O_rneg_in.m4a_c7418d30.mp4',
+            },
+            {
+              label: 'Eğitim = Eytim',
+              spokenText: 'Eğitim',
+              audioUrl: '/assets/aistudio/Eg_itim.m4a_6a3792f9.mp4',
+            },
           ],
           subgroups: [
             {
               id: 'e-yumusak-g-istisna',
               description: 'İstisna:',
-              words: [{ label: 'Değil = Di:l', spokenText: 'Değil' }],
+              words: [
+                {
+                  label: 'Değil = Di:l',
+                  spokenText: 'Değil',
+                  audioUrl: '/assets/aistudio/Deg_il.m4a_baa5411d.mp4',
+                },
+              ],
             },
           ],
         },
@@ -425,9 +523,21 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
               description:
                 'Gelecek zaman eki -ecek birinci tekil kişi kullanılırsa i düşer, e açık e olarak uzar.',
               words: [
-                { label: 'Geleceğim = Gelece:m', spokenText: 'Geleceğim' },
-                { label: 'Üzmeyeceğim = Üzmiyce:m', spokenText: 'Üzmeyeceğim' },
-                { label: 'Bükeceğim = Bükece:m', spokenText: 'Bükeceğim' },
+                {
+                  label: 'Geleceğim = Gelece:m',
+                  spokenText: 'Geleceğim',
+                  audioUrl: '/assets/aistudio/Gelecem.m4a_be3933e7.mp4',
+                },
+                {
+                  label: 'Üzmeyeceğim = Üzmiyce:m',
+                  spokenText: 'Üzmeyeceğim',
+                  audioUrl: '/assets/aistudio/U_zmicem.m4a_167f9cbd.mp4',
+                },
+                {
+                  label: 'Bükeceğim = Bükece:m',
+                  spokenText: 'Bükeceğim',
+                  audioUrl: '/assets/aistudio/Bu_ku_cem.m4a_45fbd636.mp4',
+                },
               ],
             },
             {
@@ -435,9 +545,21 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
               description:
                 'Gelecek zaman eki -ecek birinci çoğul kişi ile kullanılırsa i düşer, e kapalı e olarak uzar.',
               words: [
-                { label: 'Geleceğiz = Gelicez', spokenText: 'Geleceğiz' },
-                { label: 'Seveceğiz = Sevicez', spokenText: 'Seveceğiz' },
-                { label: 'Göreceğiz = Görücez', spokenText: 'Göreceğiz' },
+                {
+                  label: 'Geleceğiz = Gelicez',
+                  spokenText: 'Geleceğiz',
+                  audioUrl: '/assets/aistudio/Gelicez.m4a_cc9bcde2.mp4',
+                },
+                {
+                  label: 'Seveceğiz = Sevicez',
+                  spokenText: 'Seveceğiz',
+                  audioUrl: '/assets/aistudio/Sevicez.m4a_3174bab3.mp4',
+                },
+                {
+                  label: 'Göreceğiz = Görücez',
+                  spokenText: 'Göreceğiz',
+                  audioUrl: '/assets/aistudio/Go_ru_cez.m4a_cb7895f7.mp4',
+                },
               ],
             },
             {
@@ -445,9 +567,21 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
               description:
                 'Gelecek zaman eki -ecek ad belirtme durum eki ile kullanılırsa i düşer, e kapalı e olarak uzar.',
               words: [
-                { label: 'Geleceğini = Gelice:ni', spokenText: 'Geleceğini' },
-                { label: 'İstemeyeceğini = İstemice:ni', spokenText: 'İstemeyeceğini' },
-                { label: 'Döneceğini = Dönüce:ni', spokenText: 'Döneceğini' },
+                {
+                  label: 'Geleceğini = Gelice:ni',
+                  spokenText: 'Geleceğini',
+                  audioUrl: '/assets/aistudio/Geliceni.m4a_35e22ae3.mp4',
+                },
+                {
+                  label: 'İstemeyeceğini = İstemice:ni',
+                  spokenText: 'İstemeyeceğini',
+                  audioUrl: '/assets/aistudio/I_stemiceni.m4a_0fc50ea1.mp4',
+                },
+                {
+                  label: 'Döneceğini = Dönüce:ni',
+                  spokenText: 'Döneceğini',
+                  audioUrl: '/assets/aistudio/Do_nu_ceni.m4a_15e0aa24.mp4',
+                },
               ],
             },
           ],
@@ -535,14 +669,46 @@ export const DICTION_CURRICULUM: DictionLevelModule[] = [
             },
           ],
           words: [
-            { label: 'Sığınak: Sı:nak', spokenText: 'Sığınak' },
-            { label: 'Sığırcık: Sı:rcık', spokenText: 'Sığırcık' },
-            { label: 'Yığınak: Yı:nak', spokenText: 'Yığınak' },
-            { label: 'Işığa: Işıa', spokenText: 'Işığa' },
-            { label: 'Ilığa: Ilıa', spokenText: 'Ilığa' },
-            { label: 'Yığmak: Yı:mak', spokenText: 'Yığmak' },
-            { label: 'Sığmak: Sı:mak', spokenText: 'Sığmak' },
-            { label: 'Çığlık: Çı:lık', spokenText: 'Çığlık' },
+            {
+              label: 'Sığınak: Sı:nak',
+              spokenText: 'Sığınak',
+              audioUrl: '/assets/aistudio/S_nak.m4a_9b4946cd.mp4',
+            },
+            {
+              label: 'Sığırcık: Sı:rcık',
+              spokenText: 'Sığırcık',
+              audioUrl: '/assets/aistudio/S_g__rc_k.m4a_02525b20.mp4',
+            },
+            {
+              label: 'Yığınak: Yı:nak',
+              spokenText: 'Yığınak',
+              audioUrl: '/assets/aistudio/Y_nak.m4a_a950d8ba.mp4',
+            },
+            {
+              label: 'Işığa: Işıa',
+              spokenText: 'Işığa',
+              audioUrl: '/assets/aistudio/Is__a.m4a_88964572.mp4',
+            },
+            {
+              label: 'Ilığa: Ilıa',
+              spokenText: 'Ilığa',
+              audioUrl: '/assets/aistudio/Il_a.m4a_e769a1a6.mp4',
+            },
+            {
+              label: 'Yığmak: Yı:mak',
+              spokenText: 'Yığmak',
+              audioUrl: '/assets/aistudio/Y_mak.m4a__1__841bb5c7.mp4',
+            },
+            {
+              label: 'Sığmak: Sı:mak',
+              spokenText: 'Sığmak',
+              audioUrl: '/assets/aistudio/S_mak.m4a__1__23c345a0.mp4',
+            },
+            {
+              label: 'Çığlık: Çı:lık',
+              spokenText: 'Çığlık',
+              audioUrl: '/assets/aistudio/C__l_k.m4a__2__ce4092a5.mp4',
+            },
           ],
         },
       ],
